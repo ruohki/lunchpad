@@ -80,7 +80,7 @@ pub fn setup(app: &AppHandle, settings: &WindowSettings) -> tauri::Result<()> {
     // macOS menu bars want a monochrome template image; Windows shows the coloured logo.
     #[cfg(target_os = "macos")]
     match tauri::image::Image::from_bytes(include_bytes!("../icons/tray-template@2x.png")) {
-        Ok(icon) => builder = builder.icon(icon).icon_as_template(true),
+        Ok(icon) => builder = builder.icon_templated(icon),
         Err(e) => {
             tracing::warn!(error = %e, "tray template icon unreadable");
             if let Some(icon) = app.default_window_icon().cloned() {
